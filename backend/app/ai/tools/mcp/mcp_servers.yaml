@@ -1,0 +1,86 @@
+# MCP Servers Configuration
+# Configure multiple MCP servers to connect and register their tools
+
+mcp:
+  enabled: true
+  refresh_interval: 300
+
+servers:
+  # DeepWiki MCP Server (Remote, no-auth)
+  - name: deepwiki
+    enabled: true
+    transport: sse
+    url: https://mcp.deepwiki.com/mcp
+    description: |
+      Remote, no-auth MCP server by Devin, providing:
+      - read_wiki_structure
+      - read_wiki_contents
+      - ask_question
+      for GitHub repositories.
+  # Example: Filesystem MCP Server (stdio transport)
+  # - name: filesystem
+  #   enabled: true
+  #   transport: stdio
+  #   command: npx
+  #   args: ["-y", "@modelcontextprotocol/server-filesystem", "/allowed/path"]
+  #   env:
+  #     NODE_ENV: production
+
+  # Example: GitHub MCP Server (stdio transport)
+  # - name: github
+  #   enabled: true
+  #   transport: stdio
+  #   command: npx
+  #   args: ["-y", "@modelcontextprotocol/server-github"]
+  #   env:
+  #     GITHUB_PERSONAL_ACCESS_TOKEN: your_token_here
+
+  # Example: Brave Search MCP Server (stdio transport)
+  # - name: brave-search
+  #   enabled: true
+  #   transport: stdio
+  #   command: uvx
+  #   args: ["mcp-server-brave-search"]
+  #   env:
+  #     BRAVE_API_KEY: your_api_key_here
+
+  # Example: Custom Python MCP Server (stdio transport)
+  # - name: custom-server
+  #   enabled: true
+  #   transport: stdio
+  #   command: python
+  #   args: ["path/to/server.py"]
+  #   working_dir: /path/to/working/directory
+  #   env:
+  #     CUSTOM_ENV_VAR: value
+
+  # Example: HTTP MCP Server (SSE transport)
+  # - name: http-server
+  #   enabled: true
+  #   transport: sse
+  #   url: https://example.com/mcp
+  #   headers:
+  #     Authorization: Bearer your_token
+
+# Tool filtering configuration
+tool_filter:
+  # List of tool name patterns to exclude (glob patterns supported)
+  exclude:
+    # - "dangerous_*"
+    # - "*_admin"
+
+  # List of tool name patterns to include (if specified, only matching tools are registered)
+  # include:
+  #   - "read_*"
+  #   - "search_*"
+
+# Connection settings
+connection:
+  # Connection timeout in seconds
+  timeout: 30
+
+  # Maximum number of retry attempts
+  max_retries: 3
+
+  # Retry delay in seconds
+  retry_delay: 1

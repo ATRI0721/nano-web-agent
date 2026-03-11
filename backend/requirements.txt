@@ -1,0 +1,60 @@
+# NanoWebAgent Backend - Requirements
+
+# Web Framework
+fastapi==0.129.0
+uvicorn==0.40.0
+fastapi-cli==0.0.21
+
+# Database & ORM
+sqlmodel==0.0.33
+sqlalchemy==2.0.46
+aiosqlite==0.22.1
+
+# Configuration & Validation
+pydantic==2.12.5
+pydantic-settings==2.12.0
+pydantic-extra-types==2.11.0
+pydantic-core==2.41.5
+
+# Authentication & Security
+bcrypt==5.0.0
+python-jose[cryptography]==3.5.0
+email-validator==2.3.0
+
+# Redis
+redis==7.1.1
+hiredis==3.3.0
+
+# AI/LLM
+openai==2.21.0
+mcp==1.26.0
+
+# Vector Database
+chromadb==1.5.2
+
+# Configuration
+pyyaml==6.0.3
+
+# Logging
+loguru==0.7.3
+
+# Web Tools
+duckduckgo-search==8.1.1
+readability-lxml==0.8.4.1
+fake-useragent==2.2.0
+
+# HTTP Client
+httpx==0.28.1
+requests==2.32.5
+urllib3==2.0.7
+chardet==5.2.0
+
+# Misc
+python-dotenv==1.2.1
+python-multipart==0.0.22
+
+# Retry & Resilience
+tenacity==9.0.0
+
+# Dependency Injection
+dependency-injector==4.48.3
